@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Box, Chip, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material'
+import { Box, Chip, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material'
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined'
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined'
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined'
@@ -51,41 +51,43 @@ export default function DashboardPage() {
         <Box sx={{ px: 2.5, py: 2, borderBottom: '1px solid #edf0f4' }}>
           <Typography sx={{ fontWeight: 700, color: '#172b4d' }}>Atividades mais recentes</Typography>
         </Box>
-        <Table sx={{ '& td, & th': { borderColor: '#edf0f4' } }}>
-          <TableHead sx={{ bgcolor: '#f8fafc' }}>
-            <TableRow>
-              <TableCell>Data</TableCell>
-              <TableCell>Colaborador</TableCell>
-              <TableCell>Projeto</TableCell>
-              <TableCell>Descrição</TableCell>
-              <TableCell>Situação</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {recent.map((activity) => (
-              <TableRow key={activity.id} hover>
-                <TableCell sx={{ whiteSpace: 'nowrap', color: '#596b7d' }}>{formatDate(activity.date)}</TableCell>
-                <TableCell sx={{ fontWeight: 700, color: '#244e73' }}>{activity.collaborator}</TableCell>
-                <TableCell>{activity.project}</TableCell>
-                <TableCell sx={{ maxWidth: 420 }}>
-                  <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activity.description}</Box>
-                </TableCell>
-                <TableCell>
-                  <Chip
-                    label={activity.status}
-                    size="small"
-                    sx={{
-                      borderRadius: 1.5,
-                      fontWeight: 700,
-                      color: activity.status === 'Concluída' ? '#16825d' : activity.status === 'Em andamento' ? '#996300' : '#526477',
-                      bgcolor: activity.status === 'Concluída' ? '#eaf7f1' : activity.status === 'Em andamento' ? '#fff4d6' : '#edf1f5',
-                    }}
-                  />
-                </TableCell>
+        <TableContainer role="region" aria-label="Atividades mais recentes" tabIndex={0}>
+          <Table sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
+            <TableHead sx={{ bgcolor: '#f8fafc' }}>
+              <TableRow>
+                <TableCell>Data</TableCell>
+                <TableCell>Colaborador</TableCell>
+                <TableCell>Projeto</TableCell>
+                <TableCell>Descrição</TableCell>
+                <TableCell>Situação</TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {recent.map((activity) => (
+                <TableRow key={activity.id} hover>
+                  <TableCell sx={{ whiteSpace: 'nowrap', color: '#596b7d' }}>{formatDate(activity.date)}</TableCell>
+                  <TableCell sx={{ fontWeight: 700, color: '#244e73' }}>{activity.collaborator}</TableCell>
+                  <TableCell>{activity.project}</TableCell>
+                  <TableCell sx={{ maxWidth: 420 }}>
+                    <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activity.description}</Box>
+                  </TableCell>
+                  <TableCell>
+                    <Chip
+                      label={activity.status}
+                      size="small"
+                      sx={{
+                        borderRadius: 1.5,
+                        fontWeight: 700,
+                        color: activity.status === 'Concluída' ? '#16825d' : activity.status === 'Em andamento' ? '#996300' : '#526477',
+                        bgcolor: activity.status === 'Concluída' ? '#eaf7f1' : activity.status === 'Em andamento' ? '#fff4d6' : '#edf1f5',
+                      }}
+                    />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       </Paper>
     </Box>
   )

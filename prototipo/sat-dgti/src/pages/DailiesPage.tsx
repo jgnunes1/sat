@@ -8,6 +8,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableContainer,
   TableHead,
   TableRow,
   TextField,
@@ -89,48 +90,50 @@ export default function DailiesPage() {
         {loading ? (
           <Box sx={{ p: 6, textAlign: 'center' }}><CircularProgress size={28} /></Box>
         ) : (
-          <Table sx={{ '& td, & th': { borderColor: '#edf0f4' } }}>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
-              <TableRow>
-                <TableCell>Colaborador</TableCell>
-                <TableCell>Equipe</TableCell>
-                <TableCell>Reuniões do período</TableCell>
-                <TableCell align="center">Presenças</TableCell>
-                <TableCell align="center">Ausências</TableCell>
-                <TableCell align="center">Justificadas</TableCell>
-                <TableCell align="right">Participação</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {grouped.map((row) => {
-                const percentage = row.applicable ? Math.round((row.presences / row.applicable) * 100) : 0
-                return (
-                  <TableRow key={row.name} hover>
-                    <TableCell sx={{ fontWeight: 700, color: '#244e73' }}>{row.name}</TableCell>
-                    <TableCell sx={{ color: '#596b7d' }}>{row.team}</TableCell>
-                    <TableCell>
-                      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-                        {row.items.map((item) => (
-                          <Chip
-                            key={item.date}
-                            label={`${formatDate(item.date).slice(0, 5)} · ${item.status}`}
-                            size="small"
-                            sx={{ ...statusColors[item.status], borderRadius: 1.5, fontSize: 11 }}
-                          />
-                        ))}
-                      </Box>
-                    </TableCell>
-                    <TableCell align="center">{row.presences}</TableCell>
-                    <TableCell align="center">{row.absences}</TableCell>
-                    <TableCell align="center">{row.justified}</TableCell>
-                    <TableCell align="right">
-                      <Typography sx={{ fontWeight: 800, color: '#16825d' }}>{percentage}%</Typography>
-                    </TableCell>
-                  </TableRow>
-                )
-              })}
-            </TableBody>
-          </Table>
+          <TableContainer role="region" aria-label="Participação nas dailies" tabIndex={0}>
+            <Table sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
+              <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableRow>
+                  <TableCell>Colaborador</TableCell>
+                  <TableCell>Equipe</TableCell>
+                  <TableCell>Reuniões do período</TableCell>
+                  <TableCell align="center">Presenças</TableCell>
+                  <TableCell align="center">Ausências</TableCell>
+                  <TableCell align="center">Justificadas</TableCell>
+                  <TableCell align="right">Participação</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {grouped.map((row) => {
+                  const percentage = row.applicable ? Math.round((row.presences / row.applicable) * 100) : 0
+                  return (
+                    <TableRow key={row.name} hover>
+                      <TableCell sx={{ fontWeight: 700, color: '#244e73' }}>{row.name}</TableCell>
+                      <TableCell sx={{ color: '#596b7d' }}>{row.team}</TableCell>
+                      <TableCell>
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                          {row.items.map((item) => (
+                            <Chip
+                              key={item.date}
+                              label={`${formatDate(item.date).slice(0, 5)} · ${item.status}`}
+                              size="small"
+                              sx={{ ...statusColors[item.status], borderRadius: 1.5, fontSize: 11 }}
+                            />
+                          ))}
+                        </Box>
+                      </TableCell>
+                      <TableCell align="center">{row.presences}</TableCell>
+                      <TableCell align="center">{row.absences}</TableCell>
+                      <TableCell align="center">{row.justified}</TableCell>
+                      <TableCell align="right">
+                        <Typography sx={{ fontWeight: 800, color: '#16825d' }}>{percentage}%</Typography>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
         )}
       </Paper>
 

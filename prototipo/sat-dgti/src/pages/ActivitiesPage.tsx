@@ -6,6 +6,7 @@ import {
   CircularProgress,
   Dialog,
   DialogContent,
+  DialogActions,
   DialogTitle,
   MenuItem,
   Pagination,
@@ -13,6 +14,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableContainer,
   TableHead,
   TableRow,
   TextField,
@@ -20,7 +22,6 @@ import {
 } from '@mui/material'
 import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined'
 import RestartAltOutlinedIcon from '@mui/icons-material/RestartAltOutlined'
-import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined'
 import type { Activity, ActivityFilters, PeriodPreset } from '../types'
 import { activityService } from '../services/activityService'
 import { formatDate } from '../utils/filters'
@@ -108,14 +109,14 @@ export default function ActivitiesPage() {
           </Button>
         </Box>
         {filters.period === 'custom' && (
-          <Box sx={{ display: 'flex', gap: 1.5, mt: 1.5 }}>
-            <TextField type="date" size="small" label="Data inicial" value={filters.startDate} onChange={(event) => setFilter('startDate', event.target.value)} />
-            <TextField type="date" size="small" label="Data final" value={filters.endDate} onChange={(event) => setFilter('endDate', event.target.value)} />
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mt: 1.5 }}>
+            <TextField type="date" size="small" slotProps={{ inputLabel: { shrink: true } }} label="Data inicial" value={filters.startDate} onChange={(event) => setFilter('startDate', event.target.value)} />
+            <TextField type="date" size="small" slotProps={{ inputLabel: { shrink: true } }} label="Data final" value={filters.endDate} onChange={(event) => setFilter('endDate', event.target.value)} />
           </Box>
         )}
       </Paper>
 
-      <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mb: 2 }}>
         <Metric label="Registros encontrados" value={activities.length} />
         <Metric label="Concluídas" value={concluded} color="#16825d" />
         <Metric label="Em andamento" value={inProgress} color="#a46600" />
@@ -125,39 +126,45 @@ export default function ActivitiesPage() {
         {loading ? (
           <Box sx={{ p: 6, textAlign: 'center' }}><CircularProgress size={28} /></Box>
         ) : (
-          <Table sx={{ '& td, & th': { borderColor: '#edf0f4' } }}>
-            <TableHead sx={{ bgcolor: '#f8fafc' }}>
-              <TableRow>
-                <TableCell sx={{ width: 110 }}>Data</TableCell>
-                <TableCell>Colaborador</TableCell>
-                <TableCell>Equipe</TableCell>
-                <TableCell>Projeto / sistema</TableCell>
-                <TableCell>Descrição</TableCell>
-                <TableCell sx={{ width: 130 }}>Situação</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {paged.map((activity) => (
-                <TableRow key={activity.id} hover>
-                  <TableCell sx={{ whiteSpace: 'nowrap', color: '#596b7d' }}>{formatDate(activity.date)}</TableCell>
-                  <TableCell>
-                    <Button variant="text" onClick={() => setSelected(activity)} sx={{ p: 0, minWidth: 0, textTransform: 'none', fontWeight: 700, color: '#244e73', justifyContent: 'flex-start' }}>
-                      {activity.collaborator}
-                    </Button>
-                  </TableCell>
-                  <TableCell sx={{ color: '#596b7d' }}>{activity.team}</TableCell>
-                  <TableCell sx={{ color: '#34495e' }}>{activity.project}</TableCell>
-                  <TableCell>
-                    <Box sx={{ maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activity.description}</Box>
-                  </TableCell>
-                  <TableCell><StatusChip status={activity.status} /></TableCell>
+          <TableContainer role="region" aria-label="Atividades" tabIndex={0}>
+            <Table sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
+              <TableHead sx={{ bgcolor: '#f8fafc' }}>
+                <TableRow>
+                  <TableCell sx={{ width: 110 }}>Data</TableCell>
+                  <TableCell>Colaborador</TableCell>
+                  <TableCell>Equipe</TableCell>
+                  <TableCell>Projeto / sistema</TableCell>
+                  <TableCell>Descrição</TableCell>
+                  <TableCell sx={{ width: 130 }}>Situação</TableCell>
                 </TableRow>
-              ))}
-              {paged.length === 0 && (
-                <TableRow><TableCell colSpan={6} sx={{ py: 6, textAlign: 'center', color: '#718096' }}>Nenhuma atividade encontrada para os filtros selecionados.</TableCell></TableRow>
-              )}
-            </TableBody>
-          </Table>
+              </TableHead>
+              <TableBody>
+                {paged.map((activity) => (
+                  <TableRow key={activity.id} hover>
+                    <TableCell sx={{ whiteSpace: 'nowrap', color: '#596b7d' }}>{formatDate(activity.date)}</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: '#244e73' }}>{activity.collaborator}</TableCell>
+                    <TableCell sx={{ color: '#596b7d' }}>{activity.team}</TableCell>
+                    <TableCell sx={{ color: '#34495e' }}>{activity.project}</TableCell>
+                    <TableCell>
+                      <Box sx={{ maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activity.description}</Box>
+                      <Button
+                        size="small"
+                        aria-label={`Ver detalhes da atividade de ${activity.collaborator} em ${formatDate(activity.date)}`}
+                        onClick={() => setSelected(activity)}
+                        sx={{ px: 0, textTransform: 'none' }}
+                      >
+                        Ver detalhes
+                      </Button>
+                    </TableCell>
+                    <TableCell><StatusChip status={activity.status} /></TableCell>
+                  </TableRow>
+                ))}
+                {paged.length === 0 && (
+                  <TableRow><TableCell colSpan={6} sx={{ py: 6, textAlign: 'center', color: '#718096' }}>Nenhuma atividade encontrada para os filtros selecionados.</TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
         )}
         {pages > 1 && (
           <Box sx={{ display: 'flex', justifyContent: 'flex-end', p: 2 }}>
@@ -166,13 +173,12 @@ export default function ActivitiesPage() {
         )}
       </Paper>
 
-      <Dialog open={Boolean(selected)} onClose={() => setSelected(null)} fullWidth maxWidth="sm">
+      <Dialog aria-labelledby="activity-detail-title" open={Boolean(selected)} onClose={() => setSelected(null)} fullWidth maxWidth="sm">
         {selected && (
           <>
-            <DialogTitle sx={{ pr: 6 }}>
+            <DialogTitle id="activity-detail-title">
               <Typography sx={{ fontWeight: 700 }}>{selected.collaborator}</Typography>
               <Typography sx={{ color: '#718096', fontSize: 13 }}>{selected.team} · {formatDate(selected.date)}</Typography>
-              <OpenInNewOutlinedIcon sx={{ position: 'absolute', right: 20, top: 22, color: '#9aa7b5', fontSize: 18 }} />
             </DialogTitle>
             <DialogContent dividers>
               <Typography sx={{ fontSize: 13, color: '#718096', mb: 0.5 }}>Projeto / sistema</Typography>
@@ -181,6 +187,7 @@ export default function ActivitiesPage() {
               <Typography sx={{ lineHeight: 1.7 }}>{selected.description}</Typography>
               <Box sx={{ mt: 2.5 }}><StatusChip status={selected.status} /></Box>
             </DialogContent>
+            <DialogActions><Button onClick={() => setSelected(null)}>Fechar</Button></DialogActions>
           </>
         )}
       </Dialog>

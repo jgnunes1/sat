@@ -7,7 +7,7 @@ import App from './App'
 
 const theme = createTheme({
   palette: {
-    primary: { main: '#245a85' },
+    primary: { main: '#00569b', dark: '#05113c' },
     background: { default: '#f5f7fa' },
   },
   typography: {
