@@ -52,7 +52,7 @@ export default function DashboardPage() {
           <Typography sx={{ fontWeight: 700, color: '#172b4d' }}>Atividades mais recentes</Typography>
         </Box>
         <TableContainer role="region" aria-label="Atividades mais recentes" tabIndex={0}>
-          <Table sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
+          <Table size="small" sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
             <TableHead sx={{ bgcolor: '#f8fafc' }}>
               <TableRow>
                 <TableCell>Data</TableCell>

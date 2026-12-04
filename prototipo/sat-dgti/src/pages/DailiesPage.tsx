@@ -17,6 +17,7 @@ import {
 import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined'
 import type { DailyRecord } from '../types'
 import { activityService } from '../services/activityService'
+import EmptyResults from '../components/EmptyResults'
 import { formatDate } from '../utils/filters'
 
 const statusColors: Record<DailyRecord['status'], { color: string, bgcolor: string }> = {
@@ -89,18 +90,27 @@ export default function DailiesPage() {
       <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
         {loading ? (
           <Box sx={{ p: 6, textAlign: 'center' }}><CircularProgress size={28} /></Box>
+        ) : grouped.length === 0 ? (
+          <EmptyResults
+            title="Nenhum registro de daily encontrado"
+            description="Selecione outro colaborador ou equipe para ampliar a consulta."
+            onClear={collaborator || team ? () => {
+              setCollaborator('')
+              setTeam('')
+            } : undefined}
+          />
         ) : (
           <TableContainer role="region" aria-label="Participação nas dailies" tabIndex={0}>
-            <Table sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
+            <Table size="small" sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
               <TableHead sx={{ bgcolor: '#f8fafc' }}>
                 <TableRow>
                   <TableCell>Colaborador</TableCell>
                   <TableCell>Equipe</TableCell>
-                  <TableCell>Reuniões do período</TableCell>
                   <TableCell align="center">Presenças</TableCell>
                   <TableCell align="center">Ausências</TableCell>
                   <TableCell align="center">Justificadas</TableCell>
                   <TableCell align="right">Participação</TableCell>
+                  <TableCell>Reuniões do período</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -110,6 +120,12 @@ export default function DailiesPage() {
                     <TableRow key={row.name} hover>
                       <TableCell sx={{ fontWeight: 700, color: '#244e73' }}>{row.name}</TableCell>
                       <TableCell sx={{ color: '#596b7d' }}>{row.team}</TableCell>
+                      <TableCell align="center">{row.presences}</TableCell>
+                      <TableCell align="center">{row.absences}</TableCell>
+                      <TableCell align="center">{row.justified}</TableCell>
+                      <TableCell align="right">
+                        <Typography sx={{ fontWeight: 800, color: '#16825d' }}>{percentage}%</Typography>
+                      </TableCell>
                       <TableCell>
                         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                           {row.items.map((item) => (
@@ -121,12 +137,6 @@ export default function DailiesPage() {
                             />
                           ))}
                         </Box>
-                      </TableCell>
-                      <TableCell align="center">{row.presences}</TableCell>
-                      <TableCell align="center">{row.absences}</TableCell>
-                      <TableCell align="center">{row.justified}</TableCell>
-                      <TableCell align="right">
-                        <Typography sx={{ fontWeight: 800, color: '#16825d' }}>{percentage}%</Typography>
                       </TableCell>
                     </TableRow>
                   )

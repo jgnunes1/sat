@@ -24,6 +24,7 @@ import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined'
 import RestartAltOutlinedIcon from '@mui/icons-material/RestartAltOutlined'
 import type { Activity, ActivityFilters, PeriodPreset } from '../types'
 import { activityService } from '../services/activityService'
+import EmptyResults from '../components/EmptyResults'
 import { formatDate } from '../utils/filters'
 
 const initialFilters: ActivityFilters = {
@@ -125,9 +126,15 @@ export default function ActivitiesPage() {
       <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
         {loading ? (
           <Box sx={{ p: 6, textAlign: 'center' }}><CircularProgress size={28} /></Box>
+        ) : activities.length === 0 ? (
+          <EmptyResults
+            title="Nenhuma atividade encontrada"
+            description="Altere o período ou os outros filtros para ampliar a consulta."
+            onClear={filters !== initialFilters ? () => setFilters(initialFilters) : undefined}
+          />
         ) : (
           <TableContainer role="region" aria-label="Atividades" tabIndex={0}>
-            <Table sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
+            <Table size="small" sx={{ minWidth: 700, '& td, & th': { borderColor: '#edf0f4' } }}>
               <TableHead sx={{ bgcolor: '#f8fafc' }}>
                 <TableRow>
                   <TableCell sx={{ width: 110 }}>Data</TableCell>
@@ -159,9 +166,6 @@ export default function ActivitiesPage() {
                     <TableCell><StatusChip status={activity.status} /></TableCell>
                   </TableRow>
                 ))}
-                {paged.length === 0 && (
-                  <TableRow><TableCell colSpan={6} sx={{ py: 6, textAlign: 'center', color: '#718096' }}>Nenhuma atividade encontrada para os filtros selecionados.</TableCell></TableRow>
-                )}
               </TableBody>
             </Table>
           </TableContainer>
