@@ -45,3 +45,5 @@ Não há backend, banco de dados, autenticação ou persistência nesta etapa.
 ## Documentação
 
 Os documentos do projeto estão em [`prototipo/_docs`](./prototipo/_docs), seguindo o padrão documental da UERJ.
+
+Para a proposta de arquitetura e API do backend Spring Boot, consulte [07-proposta-backend-spring-boot.md](./prototipo/_docs/07-proposta-backend-spring-boot.md).
