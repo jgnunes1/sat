@@ -31,7 +31,7 @@ Esses caminhos são relativos à URL base da API no React do Assiste. O contrato
 - Clonar o SAT e preparar Node.js conforme o README do projeto para executar o protótipo React. Para o backend, preparar JDK 21 e Maven.
 - Obter acesso autorizado ao Assiste e ao repositório Maven institucional para resolver `br.uerj:autenticador`. Confirmar se o acesso de casa exige VPN ou outra configuração e obter da DGTI o procedimento de acesso.
 - Solicitar os parâmetros de homologação para o SAT, uma conta de teste autorizada e o contrato da identidade autenticada. Usar configuração local ou os segredos do ambiente para credenciais e chaves. Manter no GitHub a documentação e os exemplos sanitizados, com valores fictícios.
-- Definir o banco, os campos obrigatórios da atividade e a origem das listas de equipes e projetos. A origem dos registros de dailies e o critério de participação podem ser fechados após o fluxo inicial de atividades.
+- Definir o banco operacional homologado, os campos obrigatórios da atividade e a origem das listas de equipes e projetos. A lista de presença é atualmente preenchida manualmente usando a [planilha em outros](outros/Levantamento_Participacao_Dailies_2026_Completo.xlsx); no SAT, o registro deverá ser feito mensalmente na aplicação e persistido no banco. A importação da planilha poderá ser avaliada para carregar histórico. O critério de participação ainda precisa ser confirmado.
 
 ## Primeira entrega do backend
 

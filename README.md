@@ -47,3 +47,5 @@ Não há backend, banco de dados, autenticação ou persistência nesta etapa.
 Os documentos do projeto estão em [`prototipo/_docs`](./prototipo/_docs), seguindo o padrão documental da UERJ.
 
 Para a proposta de arquitetura e API do backend Spring Boot, consulte [07-proposta-backend-spring-boot.md](./prototipo/_docs/07-proposta-backend-spring-boot.md).
+
+O DDL inicial PostgreSQL está em [sat_ddl_postgresql_inicial.sql](./prototipo/_docs/outros/sat_ddl_postgresql_inicial.sql); valide as premissas e a homologação da DGTI antes de executá-lo em ambientes compartilhados.
